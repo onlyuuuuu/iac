@@ -1,0 +1,13 @@
+# Private keys and certificates
+**/*.pem
+**/*.key
+**/*.ppk
+**/*.p12
+**/*.pfx
+**/id_rsa*
+**/id_ed25519*
+
+# Local environment files
+**/.env
+**/.env.*
+**/!.env.example
