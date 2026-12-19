@@ -1,0 +1,12 @@
+homelab:
+  vars:
+    ansible_user: ansible
+  hosts:
+    sauron:
+      ansible_host: sauron
+
+all:
+  vars:
+    ansible_user: ansible
+  children:
+    homelab:
