@@ -1,7 +1,7 @@
 #!/bin/bash
 # set -e
 
-sudo apt install ansible ssh git avahi-daemon nmap build-essential -y
+sudo apt install ansible ssh git avahi-daemon nmap build-essential ufw -y
 sudo sshd -t && (sudo systemctl start ssh || sudo systemctl start sshd)
 sudo systemctl enable --now avahi-daemon
 sudo ufw allow 5353/udp
@@ -27,8 +27,8 @@ sudo tee /etc/avahi/avahi-daemon.conf > /dev/null << 'EOF'
 host-name=sauron
 domain-name=local
 EOF
-NVM_LATEST=$(curl -sL https://github.com | grep '"tag_name":' | sed -E 's/.*"([^"]+)".*/\1/')
-curl -fsSL "https://githubusercontent.com{NVM_LATEST}/install.sh" | bash
+sudo systemctl reload avahi-daemon
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.42.0/install.sh | bash
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
 nvm install node
