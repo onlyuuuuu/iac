@@ -11,3 +11,22 @@
 **/.env
 **/.env.*
 **/!.env.example
+
+# Version control & editor files
+.git
+.gitignore
+.vscode
+.idea
+
+# Dependencies & build outputs
+**/node_modules
+**/__pycache__
+*.pyc
+dist
+build
+target
+
+# Logs & temporary files
+**/*.log
+**/tmp/
+**/.DS_Store

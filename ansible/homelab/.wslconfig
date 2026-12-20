@@ -1,0 +1,5 @@
+[wsl2]
+memory=64GB
+swap=64GB
+localhostForwarding=true
+networkingMode=mirrored
