@@ -1,21 +1,25 @@
 services:
   script-test:
-    image: ubuntu:latest
+    build: .
     container_name: script-test
+    hostname: sauron
+    privileged: true
+    tmpfs:
+      - /run
+      - /run/lock
     volumes:
       - ./setup.sh:/setup.sh
     environment:
       WHO_AM_I: sauron
-      IPV4_ADDR: 192.168.1.4/24
-    command: bash -c "chmod +x /setup.sh && /setup.sh && tail -f /dev/null"
+      IPV4_ADDR: 192.168.1.250/24
+    networks:
+      lan_net:
+        ipv4_address: 192.168.1.249
     stdin_open: true
     tty: true
-    networks:
-      physical_bridge:
-        ipv4_address: 192.168.1.4
 
 networks:
-  physical_bridge:
+  lan_net:
     driver: macvlan
     driver_opts:
       parent: eth0
@@ -23,3 +27,4 @@ networks:
       config:
         - subnet: 192.168.1.0/24
           gateway: 192.168.1.1
+          ip_range: 192.168.1.248/29
