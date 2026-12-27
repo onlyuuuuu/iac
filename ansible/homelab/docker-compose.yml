@@ -1,8 +1,8 @@
 services:
-  script-test:
+  script-test-server:
     build: .
-    container_name: script-test
-    hostname: sauron
+    container_name: script-test-server
+    hostname: something
     privileged: true
     tmpfs:
       - /run
@@ -10,19 +10,31 @@ services:
     volumes:
       - ./setup.sh:/setup.sh
     environment:
-      WHO_AM_I: sauron
-      IPV4_ADDR: 192.168.1.250/24
+      WHO_AM_I:  sauron
+      IPV4_ADDR: 192.168.1.250
     networks:
-      lan_net:
+      net:
         ipv4_address: 192.168.1.249
     stdin_open: true
     tty: true
 
+  script-test-client:
+    build: .
+    container_name: script-test-client
+    hostname: something
+    privileged: true
+    tmpfs:
+      - /run
+      - /run/lock
+    networks:
+      net:
+        ipv4_address: 192.168.1.251
+    stdin_open: true
+    tty: true
+
 networks:
-  lan_net:
-    driver: macvlan
-    driver_opts:
-      parent: eth0
+  net:
+    driver: bridge
     ipam:
       config:
         - subnet: 192.168.1.0/24
